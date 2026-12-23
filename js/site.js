@@ -3,7 +3,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- Home: a room made of the grid ----------
    The walls are one continuous sheet folded at the corners. Scrolling rolls the
    sheet up from the floor, over the back wall and onto the ceiling, without end.
-   Dragging pushes it any way you like, and the view leans after the pointer. */
+   Dragging pushes it any way you like. */
 function home() {
   const room = document.querySelector('.room');
   const walls = Object.fromEntries(['back', 'ceiling', 'floor', 'left', 'right']
@@ -15,7 +15,6 @@ function home() {
   let x = 0, y = 0;               /* where the sheet is */
   let toY = 0;                    /* where scrolling wants it to be */
   let throwX = 0, throwY = 0;
-  let lookX = 0.5, lookY = 0.5, toLookX = 0.5, toLookY = 0.5;
   let from = null, dragged = false;
   let mouse = null;               /* the pointer, while it is over the room */
   let lit;                        /* the project it points at */
@@ -66,7 +65,6 @@ function home() {
     walls.ceiling.querySelector('.roll').style.transform = `translate3d(0, ${top}px, 0)`;
     walls.back.querySelector('.roll').style.transform = `translate3d(0, ${top - d}px, 0)`;
     walls.floor.querySelector('.roll').style.transform = `translate3d(0, ${top - d - h}px, 0)`;
-    room.style.perspectiveOrigin = `${lookX * 100}% ${lookY * 100}%`;
   }
 
   /* ---- Moving ---- */
@@ -93,8 +91,6 @@ function home() {
   addEventListener('pointermove', (e) => {
     if (e.pointerType === 'mouse') {
       mouse = { x: e.clientX, y: e.clientY };
-      toLookX = 0.5 + (e.clientX / w - 0.5) * 0.5;
-      toLookY = 0.5 + (e.clientY / h - 0.5) * 0.5;
     }
     if (!from) return;
     if (!dragged && Math.hypot(e.clientX - from.startX, e.clientY - from.startY) < 6) return;
@@ -132,10 +128,6 @@ function home() {
         x += (0.25 + throwX * 0.6) * step;
         throwX *= 0.94 ** step;
       }
-    }
-    if (!still) {
-      lookX += (toLookX - lookX) * ease * 0.6;
-      lookY += (toLookY - lookY) * ease * 0.6;
     }
     place();
     /* The room moves under a resting pointer, so look again on every frame. */

@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- The drifting grid (home page and empty image slots) ---------- */
 .grid {
-  --line: #a0611a;
+  --line: #6f6d69;
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--line) 15%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--line) 15%, transparent) 1px, transparent 1px),
@@ -50,8 +50,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Quieter lines on the home page, where the words sit on top. */
 .home .grid {
-  --fine: 20%;
-  --bold: 58%;
+  --fine: 14%;
+  --bold: 42%;
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--line) var(--fine), transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--line) var(--fine), transparent) 1px, transparent 1px),
@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- Home: a room made of the grid ----------
    Five walls stand behind the window. js/site.js sets the sizes:
    --w and --h are the window, --d is how deep the room is. */
-.home { --bg: #f3ecdc; --edges: #a0611a; height: 100svh; overflow: hidden; background: var(--bg); color: #33312e; font-family: var(--pixel); transition: background-color .6s ease, color .3s; }
+.home { --bg: #f3ecdc; --edges: rgb(60 58 54 / .5); height: 100svh; overflow: hidden; background: var(--bg); color: #33312e; font-family: var(--pixel); transition: background-color .6s ease, color .3s; }
 .home[data-hover] { --edges: rgb(255 255 255 / .55); color: #fff; }
 .home[data-hover] .grid { --line: #ffffff; --fine: 8%; --bold: 28%; }
 .room { position: fixed; inset: 0; overflow: hidden; perspective: 1100px; cursor: grab; touch-action: none; user-select: none; }
