@@ -5,6 +5,7 @@
    Images: .jpg .png .webp .gif .svg    Moving: .mp4 .webm (plays silently on a loop while on screen)
    Two versions of a drawing that fade into each other:  "fig-05.5": ["aburdcity/day.webp", "aburdcity/night.webp"],
    A film with a play button:  "film-05": { film: "aburdcity/film.mp4", poster: "aburdcity/still.webp" },
+   A very large drawing to look around in:  "plate-01.A": { zoom: "porositi/section", size: [21000, 7200], still: "porositi/plate-01.A.webp" },
    A slot left as "" shows the drifting grid. */
 window.MEDIA = {
 
@@ -14,7 +15,7 @@ window.MEDIA = {
   "fig-01.2": "porositi/fig-01.2.webp",                // Program process diagram
   "fig-01.5": "porositi/fig-01.5.webp",                // Axonometric, systems exposed
   "fig-01.0": "porositi/fig-01.0.webp",                // Key diagram: program elevation
-  "plate-01.A": "porositi/plate-01.A.webp",            // Longitudinal section, final
+  "plate-01.A": { zoom: "porositi/section", size: [21000, 7200], still: "porositi/plate-01.A.webp" }, // Longitudinal section, final
   "plate-01.B": "porositi/plate-01.B.webp",            // Longitudinal section, midterm
   "plate-01.C": "porositi/plate-01.C.webp",            // Upper level plan
   "plate-01.D": "porositi/plate-01.D.webp",            // Ground level plan

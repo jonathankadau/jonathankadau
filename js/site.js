@@ -201,13 +201,14 @@ function pathTo(file) {
 /* An entry in js/media.js is one of:
      "file"                        an image, or a silent looping clip
      ["file", "file"]              two versions of a drawing that fade into each other
-     { film: "file", poster: "file" }   a film with a play button */
+     { film: "file", poster: "file" }   a film with a play button
+     { zoom: "folder", size: [w, h], still: "file" }   a very large drawing to look around in */
 async function fill(plate, entry) {
   const caption = plate.querySelector('figcaption').textContent.trim();
   const slot = plate.querySelector('.slot');
   let media;
   try {
-    media = await Promise.all([].concat(entry.film || entry).map((file) => load(file, caption)));
+    media = await Promise.all([].concat(entry.film || entry.still || entry).map((file) => load(file, caption)));
   } catch (error) {
     plate.querySelector('.kind').textContent = 'File not found';
     console.warn(`${error.message} for ${plate.id}`);
@@ -219,6 +220,11 @@ async function fill(plate, entry) {
   plate.style.setProperty('--r', video ? first.videoWidth / first.videoHeight : first.naturalWidth / first.naturalHeight);
   const row = plate.closest('.row');
   if (row) fitRow(row);
+
+  if (entry.zoom) {
+    explore(slot, entry, first, caption);
+    return;
+  }
 
   if (video) {
     /* A player cannot sit inside a button, so the slot becomes a plain box. */
@@ -243,6 +249,155 @@ async function fill(plate, entry) {
   slot.setAttribute('aria-label', `Enlarge: ${caption}`);
   if (media.length > 1) fade(slot, media);
   slot.addEventListener('click', () => enlarge(slot.querySelector('.on') || first));
+}
+
+/* A window onto a very large drawing. It opens zoomed in; drag or scroll to look around.
+   The drawing is cut into tiles at three sizes (images/<folder>/<level>/<column>-<row>.webp),
+   and only the ones in view are fetched. */
+function explore(slot, entry, small, caption) {
+  const [fullW, fullH] = entry.size;
+  const tileW = 1050, tileH = 900;
+  const view = document.createElement('div');
+  view.className = 'slot filled view';
+  view.innerHTML = `
+    <div class="pan" tabindex="0" role="group"><div class="sheet"></div></div>
+    <div class="map"><i></i></div>
+    <div class="tools">
+      <button type="button" data-do="out" aria-label="Zoom out">−</button>
+      <button type="button" data-do="in" aria-label="Zoom in">+</button>
+      <button type="button" data-do="all">Whole drawing</button>
+      <button type="button" data-do="full">Full screen</button>
+    </div>`;
+  const [pan, sheet, map, box] = ['.pan', '.sheet', '.map', '.map i'].map((s) => view.querySelector(s));
+  pan.setAttribute('aria-label', `${caption}. Drag, scroll or use the arrow keys to look around.`);
+  sheet.append(small);
+  map.prepend(small.cloneNode());
+  map.style.aspectRatio = fullW / fullH;
+  slot.replaceWith(view);
+
+  let scale = 0;                       /* screen pixels for one pixel of the drawing */
+  let level = 0;
+  const tiles = new Map();
+  const least = () => Math.min(pan.clientWidth / fullW, pan.clientHeight / fullH);
+  const center = () => [
+    (pan.scrollLeft + pan.clientWidth / 2 - sheet.offsetLeft) / scale,
+    (pan.scrollTop + pan.clientHeight / 2 - sheet.offsetTop) / scale,
+  ];
+  const goTo = (x, y) => {
+    pan.scrollLeft = x * scale + sheet.offsetLeft - pan.clientWidth / 2;
+    pan.scrollTop = y * scale + sheet.offsetTop - pan.clientHeight / 2;
+  };
+
+  /* Rounding both edges keeps hairline gaps from showing between tiles. */
+  function lay(tile) {
+    const w = tileW * tile.level * scale, h = tileH * tile.level * scale;
+    const left = Math.round(tile.x * w), top = Math.round(tile.y * h);
+    const right = Math.min(Math.round((tile.x + 1) * w), Math.round(fullW * scale));
+    const bottom = Math.min(Math.round((tile.y + 1) * h), Math.round(fullH * scale));
+    tile.img.style.cssText = `left:${left}px;top:${top}px;width:${right - left}px;height:${bottom - top}px;z-index:${5 - tile.level}`;
+  }
+
+  function draw() {
+    const need = 1 / (scale * devicePixelRatio);
+    level = need >= 4 ? 4 : need >= 2 ? 2 : 1;
+    const w = tileW * level * scale, h = tileH * level * scale;
+    const left = pan.scrollLeft - sheet.offsetLeft, top = pan.scrollTop - sheet.offsetTop;
+    const spare = 200;                 /* fetch a little beyond the edge */
+    const from = [left - spare, top - spare], to = [left + pan.clientWidth + spare, top + pan.clientHeight + spare];
+    const wanted = new Set();
+    for (let x = Math.max(0, Math.floor(from[0] / w)); x * w < to[0] && x * tileW * level < fullW; x++) {
+      for (let y = Math.max(0, Math.floor(from[1] / h)); y * h < to[1] && y * tileH * level < fullH; y++) {
+        const key = `${level}/${x}-${y}`;
+        wanted.add(key);
+        if (tiles.has(key)) continue;
+        const img = new Image();
+        const tile = { img, level, x, y, ready: false };
+        img.alt = '';
+        img.draggable = false;
+        img.onload = () => { tile.ready = true; tidy(); };
+        img.src = pathTo(`${entry.zoom}/${key}.webp`);
+        tiles.set(key, tile);
+        lay(tile);
+        sheet.append(img);
+      }
+    }
+    tidy(wanted);
+    box.style.cssText = `left:${(100 * left) / (fullW * scale)}%;top:${(100 * top) / (fullH * scale)}%;`
+      + `width:${(100 * pan.clientWidth) / (fullW * scale)}%;height:${(100 * pan.clientHeight) / (fullH * scale)}%`;
+  }
+
+  /* Tiles from another zoom level stay until the sharper ones have arrived. */
+  let inView = new Set();
+  function tidy(wanted) {
+    if (wanted) inView = wanted;
+    const settled = [...inView].every((key) => tiles.get(key)?.ready);
+    tiles.forEach((tile, key) => {
+      if (inView.has(key) || (tile.level !== level && !settled)) return;
+      tile.img.remove();
+      tiles.delete(key);
+    });
+  }
+
+  function zoom(to, at = center()) {
+    scale = Math.max(least(), Math.min(1, to));
+    sheet.style.width = `${Math.round(fullW * scale)}px`;
+    sheet.style.height = `${Math.round(fullH * scale)}px`;
+    tiles.forEach(lay);
+    goTo(...at);
+    draw();
+    view.querySelector('[data-do="out"]').disabled = scale <= least();
+    view.querySelector('[data-do="in"]').disabled = scale >= 1;
+  }
+
+  pan.addEventListener('scroll', draw, { passive: true });
+  pan.addEventListener('dblclick', () => zoom(scale * 1.6));
+  pan.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey) return;            /* pinching a trackpad arrives as ctrl + wheel */
+    e.preventDefault();
+    zoom(scale * Math.exp(-e.deltaY / 200));
+  }, { passive: false });
+
+  /* Touch already pans on its own; this is for a mouse. */
+  let held = null;
+  pan.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button) return;
+    held = [e.clientX + pan.scrollLeft, e.clientY + pan.scrollTop];
+    pan.setPointerCapture(e.pointerId);
+    pan.classList.add('held');
+  });
+  pan.addEventListener('pointermove', (e) => {
+    if (held) pan.scrollTo(held[0] - e.clientX, held[1] - e.clientY);
+  });
+  pan.addEventListener('lostpointercapture', () => { held = null; pan.classList.remove('held'); });
+
+  const jump = (e) => {
+    const area = map.getBoundingClientRect();
+    goTo(((e.clientX - area.left) / area.width) * fullW, ((e.clientY - area.top) / area.height) * fullH);
+  };
+  map.addEventListener('pointerdown', (e) => { map.setPointerCapture(e.pointerId); jump(e); });
+  map.addEventListener('pointermove', (e) => { if (map.hasPointerCapture(e.pointerId)) jump(e); });
+
+  const full = view.querySelector('[data-do="full"]');
+  full.hidden = !document.fullscreenEnabled;
+  document.addEventListener('fullscreenchange', () => {
+    full.textContent = document.fullscreenElement === view ? 'Close' : 'Full screen';
+  });
+  view.querySelector('.tools').addEventListener('click', (e) => {
+    const action = e.target.dataset.do;
+    if (action === 'in') zoom(scale * 1.6);
+    if (action === 'out') zoom(scale / 1.6);
+    if (action === 'all') zoom(0);
+    if (action === 'full') document.fullscreenElement ? document.exitFullscreen() : view.requestFullscreen();
+  });
+
+  zoom(0.3, [fullW * 0.47, fullH * 0.4]);
+  let size = [pan.clientWidth, pan.clientHeight];
+  new ResizeObserver(() => {
+    /* Keep looking at the same spot when the window changes size. */
+    const middle = [(pan.scrollLeft + size[0] / 2 - sheet.offsetLeft) / scale, (pan.scrollTop + size[1] / 2 - sheet.offsetTop) / scale];
+    size = [pan.clientWidth, pan.clientHeight];
+    zoom(scale, middle);
+  }).observe(pan);
 }
 
 function fade(slot, images) {
