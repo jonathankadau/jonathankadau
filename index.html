@@ -1,123 +1,47 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Architecture Portfolio</title>
-
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="favicon.ico" type="image/x-icon" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <style>
-    /* Remove link underline and preserve text style */
-    a.project {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* Keep hover logic consistent */
-    a.project:hover {
-      text-decoration: none;
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Jonathan Kadau · Architecture portfolio</title>
+<meta content="Architecture and design portfolio of Jonathan Kadau: designed space, art, picture, and model." name="description"/>
+<link href="css/site.css" rel="stylesheet"/>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-
-<!-- 🔻 Footer Links -->
-<div class="site-footer" aria-label="Footer links">
-  <a
-    class="footer-link"
-    href="assets/jonathankadau2026.pdf"
-    target="_blank"
-    rel="noopener"
-  >
-    PDF PORTFOLIO
-  </a>
-
-  <a
-    class="footer-link"
-    href="https://instagram.com/jonathankadau"
-    target="_blank"
-    rel="noopener"
-  >
-    @jonathankadau
-  </a>
-
-  <a class="footer-link" href="mailto:jonathankadau@gmail.com">
-    jonathankadau@gmail.com
-  </a>
+<body class="home">
+<div class="room">
+<div class="wall left"><div class="grid"></div></div>
+<div class="wall right"><div class="grid"></div></div>
+<div aria-hidden="true" class="wall ceiling"><div class="grid"></div><div class="roll"></div></div>
+<div aria-hidden="true" class="wall floor"><div class="grid"></div><div class="roll"></div></div>
+<main class="wall back">
+<div class="grid"></div>
+<div class="roll">
+<div class="lap">
+<h1>Jonathan Kadau</h1>
+<p class="intro">Welcome to my portfolio. This is an expression of myself through designed space, art, picture, and model. Thank you for visiting. (Don’t forget to drag the grid around for a little while.)</p>
+<ol>
+<li><a class="s01" href="projects/porositi.html"><strong>Porositi</strong><span>Building systems made into space</span></a></li>
+<li><a class="s02" href="projects/mapscape.html"><strong>Mapscape</strong><span>A house for the maps of Rome</span></a></li>
+<li><a class="s03" href="projects/gotham-crossing.html"><strong>Gotham Crossing</strong><span>Bridge, drawn by graphic statics</span></a></li>
+<li><a class="s04" href="projects/oyler-wu.html"><strong>Oyler Wu Work</strong><span>Work at Oyler Wu Collaborative</span></a></li>
+<li><a class="s05" href="projects/aburdcity.html"><strong>AbUrdCity</strong><span>Problem, absurdity, solution</span></a></li>
+<li><a class="s06" href="projects/hernan-vertical.html"><strong>Hernan Vertical</strong><span>Vertical studio</span></a></li>
+<li><a href="about.html"><strong>Who am I</strong><span>Just someone inspired by art, theory, and architecture</span></a></li>
+</ol>
 </div>
-
-  
-<body>
-  <!-- 🟦 Drifting Grid Background -->
-  <div class="grid" id="grid"></div>
-
-  <!-- 🌾 Grain Overlay -->
-  <div class="grain"></div>
-
-  <!-- 🧱 Project List -->
-  <div class="projects" role="navigation" aria-label="Project links">
-    <a 
-      href="projects/cataracta.html"
-      class="project" 
-      data-bg="gray" 
-      data-url="projects/cataracta.html"
-      data-grid="#00FF88"
-      data-text="Cataracta - form driving sustainable design, massing creates cataracta, or waterfalls.">
-      CATARACTA
-    </a>
-
-    <a 
-      href="projects/kyogre.html"
-      class="project" 
-      data-bg="#1A1A1A" 
-      data-grid="#F7B267"
-      data-text="Kyogre X-500 — a speculative archigram inspired machine which floats within the Pacific Ocean.">
-      KYOGRE X-500
-    </a>
-
-    <a 
-      href="projects/porositi.html"
-      class="project" 
-      data-bg="#001133" 
-      data-grid="#FFFFFF"
-      data-text="Porositi — is a multi functional space that holds a street market, hotel rooms, offices, lab space, a restraunt, and more. It is designed so that its porosity
-      allows for these spaced to be connected in a unique way giving people a better
-      understanding of space. of space.">
-      POROSITI
-    </a>
-
-    <a 
-      href="projects/mapscape.html"
-      class="project" 
-      data-bg="#ba3c3c" 
-      data-grid="#1F0318"
-      data-text="Selected Arts — explorations across mediums, photo, collage, drawing, etc.">
-      MAPSCAPE
-    </a>
-
-    <a 
-      href="projects/whoami.html"
-      class="project" 
-      data-bg="#FFC0CB" 
-      data-grid="#000000"
-      data-text="Who Am I — just somone inspired by art, theory, and architecture.">
-      WHO AM I
-    </a>
-  </div>
-
-  <!-- 📝 Floating Text Box -->
-  <div class="intro-box" id="intro-box">
-    <p>
-      Welcome to my portfolio. This is an expression of myself through designed space, art, picture, and model. 
-      Thank you for visiting. (Don't forget to drag the grid around for a little while.)
-    </p>
-  </div>
-
-  <!-- ✅ Script link at bottom -->
-  <script src="script.js"></script>
+</div>
+</main>
+</div>
+<header class="side start">
+<a href="mailto:jonathankadau@gmail.com">jonathankadau@gmail.com</a>
+</header>
+<nav aria-label="Links" class="side end">
+<a href="projects.html">Projects</a>
+<a href="https://jonathankadau.com/assets/jonathankadau2026.pdf">PDF portfolio</a>
+<a href="https://instagram.com/jonathankadau">@jonathankadau</a>
+</nav>
+<script src="js/site.js"></script>
 </body>
 </html>
