@@ -92,11 +92,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lap a.on strong { background-size: 100% 100%; color: var(--accent); }
 .lap span { display: block; margin-top: 14px; font: 500 var(--small)/1.6 var(--mono); }
 .lap ol { padding-bottom: var(--air); }
-/* With a mouse, a description only appears for the project being pointed at. */
-@media (hover: hover) {
-  .lap span { opacity: 0; transition: opacity .3s, color .3s; }
-  .lap a.on span { opacity: 1; }
-}
 .side { position: fixed; top: 0; bottom: 0; width: var(--strip); display: flex; align-items: center; justify-content: center; gap: 34px; writing-mode: vertical-rl; pointer-events: none; font: 500 14px/1 var(--mono); }
 .side.start { left: 0; transform: rotate(180deg); }
 .side.end { right: 0; }
