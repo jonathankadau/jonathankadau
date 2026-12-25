@@ -215,6 +215,7 @@ h2 { font: 900 clamp(26px, 2.8vw, 42px)/1.05 var(--display); letter-spacing: -.0
 .part:first-of-type { margin-top: clamp(56px, 6vw, 96px); }
 .part h2 { color: inherit; }
 .list { border-top: 1px solid var(--ink); }
+h1 + .list { margin-top: clamp(56px, 6vw, 96px); }
 .list a { display: grid; grid-template-columns: 72px minmax(0, 1fr) minmax(0, 240px); align-items: baseline; gap: 0 24px; padding: clamp(26px, 2.8vw, 42px) 0; border-bottom: 1px solid var(--ink); transition: background-color .25s, color .25s, padding .25s; }
 .list b { font: 900 20px/1 var(--display); color: var(--accent); }
 .list strong { font: 900 clamp(26px, 4vw, 60px)/1 var(--display); letter-spacing: -.025em; text-transform: uppercase; }

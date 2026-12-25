@@ -43,23 +43,6 @@ window.MEDIA = {
   "fig-03.1": "gotham-crossing/fig-03.1.webp",         // Detail, cable at compression member
   "plate-03.A": "gotham-crossing/plate-03.A.webp",     // Exploded axonometric, bridge tectonics
 
-  /* 04 Oyler Wu Work */
-  "plate-04": "oyler-wu/plate-04.webp",                // Stair, interior render
-  "fig-04.7": "oyler-wu/fig-04.7.webp",                // Stair, atrium render
-  "fig-04.1": "oyler-wu/fig-04.1.webp",                // Exterior render, street
-  "fig-04.2": "oyler-wu/fig-04.2.webp",                // Exterior render, corner
-  "fig-04.3": "oyler-wu/fig-04.3.webp",                // Exploded axonometric
-  "fig-04.5": "oyler-wu/fig-04.5.webp",                // Building section
-  "fig-04.4": "oyler-wu/fig-04.4.webp",                // Facade tectonics, exploded
-  "fig-04.6": "oyler-wu/fig-04.6.webp",                // Facade connection detail
-  "fig-04.0": "oyler-wu/fig-04.0.webp",                // Key diagram: facade detail section
-  "fig-04.8": "oyler-wu/fig-04.8.webp",                // Stair, overall axonometric
-  "fig-04.11": "oyler-wu/fig-04.11.webp",              // Stair tectonics, exploded
-  "fig-04.9": "oyler-wu/fig-04.9.webp",                // Stair model 01
-  "fig-04.10": "oyler-wu/fig-04.10.webp",              // Stair model 02
-  "fig-04.12": "oyler-wu/fig-04.12.webp",              // Stair detail 01
-  "fig-04.13": "oyler-wu/fig-04.13.webp",              // Stair detail 02
-
   /* 05 AbUrdCity */
   "film-05": { film: "aburdcity/film-05.mp4", poster: "aburdcity/film-05.webp" }, // Project film (video)
   "plate-05.A": "aburdcity/plate-05.A.webp",           // Close view, street
@@ -111,6 +94,4 @@ window.MEDIA = {
   "fig-06.24": "hernan-vertical/fig-06.24.webp",       // Interior, room
   "fig-06.26": "hernan-vertical/fig-06.26.webp",       // Physical model 02
   "fig-06.27": "hernan-vertical/fig-06.27.webp",       // Exhibition, installation
-
-  /* 07 Curated Images */
 };
