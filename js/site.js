@@ -33,8 +33,8 @@ function home() {
     set('--d', d);
     set('--pad', pad);
     set('--strip', (w - (w * 1100) / (1100 + d)) / 2);
-    set('--big', Math.min(Math.max(22, Math.min(36, w * 0.019)), (w - 2 * pad) / 16.5));   /* the longest name has 15 letters */
-    set('--huge', Math.min(68, w * 0.034 + 18, h * 0.09));   /* the name */
+    set('--big', Math.min(Math.max(28, Math.min(48, w * 0.026)), (w - 2 * pad) / 11.5));   /* the longest name has 15 letters */
+    set('--huge', Math.min(62, w * 0.03 + 18, h * 0.085));   /* the name */
     set('--small', w < 760 ? 15 : Math.max(17, Math.min(22, w * 0.0125)));
     set('--air', Math.max(88, Math.min(190, h * 0.17)));   /* empty space between things */
     lapHeight = lap.offsetHeight;
